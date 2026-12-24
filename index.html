@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4eee5">
+<meta name="description" content="OP Rebirth System — a gentle quest companion for Korean, English and university preparation.">
+<title>OP Rebirth System · Fae's Garden</title>
+<style>
+:root{--sage:#879f83;--sage2:#dce7d8;--pink:#efd8dc;--rose:#b77f88;--cream:#fbf7ef;--paper:#fffdf8;--cocoa:#68564b;--muted:#8e8178;--line:#e9dfd3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf3e8,#f8e9ec 55%,#f4eee5);color:var(--cocoa);font-family:Georgia,serif}
+header{padding:22px 20px 12px;max-width:760px;margin:auto}header small{letter-spacing:.22em;color:#987f70;font:11px Arial,sans-serif}h1{font-size:clamp(25px,7vw,38px);font-weight:500;margin:8px 0}
+main{max-width:760px;margin:auto;padding:12px 16px 100px}.hero,.panel{background:#fffaf3cc;border:1px solid #e9ded3;border-radius:28px;padding:22px;margin:12px 0;box-shadow:0 10px 28px #79695b10}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.18em;color:#9c8273;text-transform:uppercase}.hero h2{font-size:32px;line-height:1.1;font-weight:500;margin:12px 0}.hero p{font:16px/1.5 Arial,sans-serif;color:#776a61}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#fff8ef;border-radius:18px;padding:13px}.stat small{font:10px Arial,sans-serif;letter-spacing:.12em;color:#948477}.stat strong{display:block;font: bold 24px Arial,sans-serif;margin-top:7px}
+nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#f5eee8eF;z-index:3}nav button,.action{border:1px solid #e3d8cd;background:#fffaf5;color:#77695f;border-radius:22px;padding:11px 15px;font:600 14px Arial,sans-serif;white-space:nowrap}nav button.active,.action.primary{background:var(--sage);color:white;border-color:var(--sage)}
+h3{font-size:25px;font-weight:500;margin:5px 0 8px}.sub{font:14px Arial,sans-serif;color:var(--muted);line-height:1.5}
+.quest{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:#fffdf9;border-radius:18px;padding:13px;margin:10px 0;font-family:Arial,sans-serif}.quest input{width:20px;height:20px;accent-color:var(--sage)}.quest strong{display:block;font-size:14px}.quest small{color:var(--muted);display:block;margin-top:4px}.xp{margin-left:auto;color:#81977c;font-weight:bold;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}.action{cursor:pointer}.bar{height:9px;background:#eadfd8;border-radius:20px;overflow:hidden;margin-top:14px}.bar span{display:block;height:100%;width:0;background:var(--sage);transition:width .3s}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fffdf9;color:var(--cocoa);font:14px Arial,sans-serif}
+#fairy{position:fixed;right:14px;bottom:20px;z-index:9;border:1px solid #e8d8df;background:#fff8f5ed;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;box-shadow:0 8px 25px #69574b30;cursor:pointer;animation:bob 3s ease-in-out infinite}
+#fairy .sprite{font-size:38px;filter:drop-shadow(0 3px 4px #b78b9a66)}#fairy:after{content:"✧";position:absolute;top:4px;right:5px;color:#c6a77e;animation:twinkle 1.8s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
+#bubble{position:fixed;right:16px;bottom:106px;z-index:8;width:min(310px,calc(100vw - 32px));padding:15px 17px;background:#fffaf5;border:1px solid #e7d9d0;border-radius:22px 22px 7px 22px;box-shadow:0 8px 24px #69574b22;font:14px/1.5 Arial,sans-serif;display:none}#bubble strong{font-family:Georgia,serif;color:#81977c;font-size:17px}
+footer{text-align:center;color:#9b8b7e;font:11px Arial,sans-serif;margin:28px 0}
+@media(min-width:600px){.hero{padding:30px}.hero h2{font-size:42px}}
+</style>
+</head>
+<body>
+<header><small>A LITTLE MAGIC FOR GROWTH · FAE EDITION</small><h1>OP REBIRTH SYSTEM</h1></header>
+<main>
+<section class="hero">
+<div class="eyebrow">CURRENT CHAPTER · LANGUAGE AWAKENING</div>
+<h2>Grow gently.<br>Bloom brilliantly.</h2>
+<p>Korean + English first. University next. Career quests unlock when you're ready.</p>
+<div class="stats">
+<div class="stat"><small>LEVEL</small><strong id="level">01</strong></div>
+<div class="stat"><small>TOTAL EXP</small><strong id="total">0</strong></div>
+<div class="stat"><small>TODAY'S QUESTS</small><strong id="count">0/5</strong></div>
+</div><div class="bar"><span id="progress"></span></div>
+</section>
+<nav><button class="active" data-tab="quests">Daily quests</button><button data-tab="skills">Skill tree</button><button data-tab="journal">Journal</button></nav>
+<section class="panel" id="quests"><h3>Today's quests</h3><p class="sub">Small steps count. Check a quest when you've completed it.</p>
+<div class="quest"><input type="checkbox" data-xp="50"><div><strong>Korean focus</strong><small>Vocabulary, grammar or reading practice</small></div><span class="xp">+50 EXP</span></div>
+<div class="quest"><input type="checkbox" data-xp="40"><div><strong>Korean speaking</strong><small>Speak aloud, shadow a clip or write a mini diary</small></div><span class="xp">+40 EXP</span></div>
+<div class="quest"><input type="checkbox" data-xp="50"><div><strong>English focus</strong><small>Reading, listening or useful expressions</small></div><span class="xp">+50 EXP</span></div>
+<div class="quest"><input type="checkbox" data-xp="30"><div><strong>University preparation</strong><small>One small research or preparation task</small></div><span class="xp">+30 EXP</span></div>
+<div class="quest"><input type="checkbox" data-xp="20"><div><strong>Care for your energy</strong><small>Prayer, fresh air, rest or personal care</small></div><span class="xp">+20 EXP</span></div>
+<div class="row"><button class="action" id="reset">Reset today's checks</button></div>
+</section>
+<section class="panel" id="skills" hidden><h3>Skill tree</h3><div class="quest"><div>🌱</div><div><strong>Language Awakening</strong><small>Korean + English · Unlocked</small></div></div><div class="quest"><div>🎓</div><div><strong>University Preparation</strong><small>Next chapter</small></div></div><div class="quest"><div>📈</div><div><strong>Career Awakening</strong><small>Marketing and business · Unlock at university</small></div></div><div class="quest"><div>🪙</div><div><strong>Wealth & Independence</strong><small>Financial literacy and future planning</small></div></div></section>
+<section class="panel" id="journal" hidden><h3>Little progress journal</h3><p class="sub">What did you learn today? What felt good? What would you like to try tomorrow?</p><textarea id="note" placeholder="Dear future me..."></textarea><div class="row" style="margin-top:10px"><button class="action primary" id="save">Save on this device</button><span class="sub" id="saved"></span></div></section>
+<footer>OP REBIRTH SYSTEM · A guide, not a strict contract · Rest is part of growth.</footer>
+</main>
+<div id="bubble"><strong>Fae · System guide</strong><br><span id="say">Hi! I'm Fae, your tiny system guide. Tap me anytime for a little encouragement. 🌷</span></div>
+<button id="fairy" aria-label="Talk to Fae"><span class="sprite">🧚🏻‍♀️</span></button>
+<script>
+const checks=[...document.querySelectorAll('.quest input')];let exp=Number(localStorage.getItem('opExp')||0);
+function render(){const done=checks.filter(x=>x.checked).length;document.getElementById('total').textContent=exp;document.getElementById('level').textContent=String(Math.floor(exp/200)+1).padStart(2,'0');document.getElementById('count').textContent=done+'/'+checks.length;document.getElementById('progress').style.width=(exp%200)/2+'%';localStorage.setItem('opExp',exp)}
+checks.forEach(x=>{x.checked=localStorage.getItem('q'+[...checks].indexOf(x))==='1';x.addEventListener('change',()=>{exp+=x.checked?Number(x.dataset.xp):-Number(x.dataset.xp);exp=Math.max(0,exp);localStorage.setItem('q'+[...checks].indexOf(x),x.checked?'1':'0');render();if(x.checked)talk('Quest complete! You earned '+x.dataset.xp+' EXP. I'm proud of your progress! ✨')})});render();
+document.getElementById('reset').onclick=()=>{checks.forEach((x,i)=>{if(x.checked)exp=Math.max(0,exp-Number(x.dataset.xp));x.checked=false;localStorage.removeItem('q'+i)});render();talk('A fresh set of quests. No pressure — begin when you are ready. 🌱')};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['quests','skills','journal'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)});
+document.getElementById('save').onclick=()=>{localStorage.setItem('opNote',document.getElementById('note').value);document.getElementById('saved').textContent='Saved on this device ✓'};document.getElementById('note').value=localStorage.getItem('opNote')||'';
+function talk(s){document.getElementById('say').textContent=s;document.getElementById('bubble').style.display='block'}document.getElementById('fairy').onclick=()=>{const b=document.getElementById('bubble');if(b.style.display==='block')b.style.display='none';else talk('Hi! I’m Fae, your tiny system guide. One gentle step at a time. 🌷')};
+</script>
+</body></html>
